@@ -7,3 +7,6 @@ button:disabled{opacity:.55} .error{padding:12px;background:#fef2f2;color:#991b1
 .extra-panel{margin-top:18px}.extra-form{display:grid;gap:12px}.extra-form label{display:grid;gap:6px;font-weight:600}.extra-form input,.extra-form select,input[type=date]{width:100%;padding:12px;border:1px solid #b6c8ba;border-radius:8px;background:white;color:#173b2a;font:inherit;min-height:44px}.token-qr{display:block;width:160px;height:160px;margin:12px auto;border:1px solid #dce5da;border-radius:8px}.extra-form button{min-height:46px}.extra-panel .row{flex-wrap:wrap;gap:8px;padding:8px 0}
 
 .pilot-slot button{display:block;width:100%;margin:8px 0;text-align:left;min-height:44px}.pilot-wrap{flex-wrap:wrap;gap:12px}.pilot-slot .linklike{width:auto;text-align:left}
+
+/* V4: large touch targets, readable reports and offline catalogue */
+.v4-panel{margin-top:16px}.v4-voice{margin:0 0 12px}.v4-voice button{width:100%;min-height:48px}.v4-panel button{min-height:44px}.v4-panel .tablewrap{max-width:100%;overflow-x:auto}.v4-panel .stat strong{overflow-wrap:anywhere}.v4-panel .extra-form{margin:16px 0}.v4-panel .result p{margin:6px 0}

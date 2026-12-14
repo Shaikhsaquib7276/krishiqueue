@@ -1,4 +1,4 @@
-# KrishiQueue 3.0 — research-enhanced academic pilot
+# KrishiQueue 4.0 — integrated research and operations pilot
 
 Mobile-first farmer, retailer and administrator portal for stock-aware fertilizer reservation and queue optimization. **Academic software only; no official stock feed, payment, Aadhaar, subsidy or government transaction integration.** The default demo uses fictional data. Do not expose the demo publicly or collect real personal data without permission, a security review and appropriate institutional safeguards.
 
@@ -40,8 +40,12 @@ The reproducible simulator compares nearest, shortest queue, most stock and weig
 
 ## Repository
 
-Development branch: `feature/research-v3`. V2 remains on `feature/complete-platform`. Review changes before merging into `main`. Existing V1 branch remains available. See `VERIFICATION.md` and `ROADMAP.md`.
+Development branch: `feature/production-v4`. V3 remains on `feature/research-v3`. V2 remains on `feature/complete-platform`. Review changes before merging into `main`. Existing V1 branch remains available. See `VERIFICATION.md` and `ROADMAP.md`.
 
 ## V3 additions
 
 Farmer: stock availability watch (online check, not a booking), collection-window availability, cost-based recommendation. Admin: aggregate stock-watch demand and six-policy, four-scenario multi-seed experiments with CSV export and equity metric. ETA uses recent completed service history with configured fallback. See [RESEARCH-V3.md](RESEARCH-V3.md) and [V3-TEST-RESULTS.txt](V3-TEST-RESULTS.txt). Six new module tests passed locally; integrated regression/browser/Mongo verification is pending. No new npm dependencies.
+
+## V4 additions
+
+Offline reload displays only a stale-labelled non-personal catalogue saved from a farmer dashboard. Never authenticate, reserve stock, or submit a collection offline; owner-scoped drafts preserve retry IDs and require online confirmation. Voice navigation supports help, home, token, and read-aloud in English, Hindi and Marathi, with manual confirmation for all mutations. Completed collection acknowledgements can be printed/saved as PDF. Retailer and admin dashboards have IST daily/monthly operational reports, current stock snapshots, V4 inventory movement history and CSV exports; retailer arrivals use idempotent request IDs. Added shared dashboard projection, indexed-by-ID auth lookup for Mongo, basic mutation limits, expiry sweep, deployment configuration and health route. See [DEPLOYMENT.md](DEPLOYMENT.md), [RESEARCH-V4.md](RESEARCH-V4.md) and [V4-TEST-RESULTS.txt](V4-TEST-RESULTS.txt). Run `npm run research` to regenerate the 240 policy runs. Eight new V4 module tests and six V3 module tests passed; V2's 17 historical tests were not rerun against V4. Full integrated/browser/Mongo/device/Docker testing pending. No new npm dependencies. Offline stock is not guaranteed, ledger starts in V4, and public deployment remains unverified.

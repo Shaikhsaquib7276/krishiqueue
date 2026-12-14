@@ -11,3 +11,7 @@ No real-world performance or novelty claim until validated.
 ## V3 research-enhanced pilot
 
 Added shared adaptive ranking, historical service ETA, advisory slot availability, farmer stock watch, aggregate demand and scenario-based multi-seed research lab. Six new module tests passed. Next: install/build verification, integrated regression tests, real device trials, Mongo/load/security review, verified OTP/SMS integration only with authorized providers, field study and research gap validation.
+
+## V4 research and operations pilot
+
+Added offline read-only catalogue after reload; durable, account-scoped request IDs; voice navigation; printable acknowledgements; stock arrivals, adjustments and distribution ledger; retailer daily/monthly and admin aggregate reports/CSV; shared queue projection and auth read optimization; basic mutation rate limit and expiry sweep; Docker and deployment guide; reproducible research CSVs and analysis. No new dependencies. Remaining: full regression/build and browser/device/Mongo/Docker validation, real identity/OTP/SMS integration, institutional approval, full security/load testing and field research. No production or novelty claim.
