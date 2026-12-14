@@ -1,0 +1,9 @@
+# KrishiQueue roadmap — V2 integrated prototype
+
+Implemented in source: multilingual farmer UI and voice search/read-aloud; account/demo modes; centre and retailer management; inventory and stock-backed reservation; dated capacity-limited windows; QR token and manual/camera verification; queue lifecycle and SSE invalidation; assisted booking; complaints; profile; optional browser GPS distance; offline static shell and pending drafts; reproducible research lab; local JSON and Mongo collection adapter.
+
+Required verification: install npm dependencies, run browser and mobile workflows, test MongoDB transactions on replica set, run QR and speech device tests, test service worker and SSE over HTTPS, load testing and security review.
+
+Remaining extensions: SMS/OTP provider, official fertilizer eligibility and inventory integration (requires authorization), real map route distances, multilingual retailer/admin translations, full offline account-safe browsing/background sync, password recovery, scheduled stock audit and backup, granular reports/analytics, separate high-scale data access, full 31 distinct screens if required, field usability study and literature review.
+
+No real-world performance or novelty claim until validated.

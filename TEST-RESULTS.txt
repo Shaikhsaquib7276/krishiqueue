@@ -1,0 +1,116 @@
+
+> krishiqueue@2.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: hashed passwords and no public administrator registration
+ok 1 - hashed passwords and no public administrator registration
+  ---
+  duration_ms: 223.283078
+  type: 'test'
+  ...
+# Subtest: account sessions survive API restart, and disabled users lose access
+ok 2 - account sessions survive API restart, and disabled users lose access
+  ---
+  duration_ms: 141.020453
+  type: 'test'
+  ...
+# Subtest: admin manages centres and retailer; farmer cannot; retailer verifies own tokens
+ok 3 - admin manages centres and retailer; farmer cannot; retailer verifies own tokens
+  ---
+  duration_ms: 215.407711
+  type: 'test'
+  ...
+# Subtest: complaints are isolated per farmer and only admin resolves
+ok 4 - complaints are isolated per farmer and only admin resolves
+  ---
+  duration_ms: 214.200976
+  type: 'test'
+  ...
+# Subtest: dated reservations reject past windows and repeated active product bookings
+ok 5 - dated reservations reject past windows and repeated active product bookings
+  ---
+  duration_ms: 36.383232
+  type: 'test'
+  ...
+# Subtest: API role and session boundaries, booking persists across role switches
+ok 6 - API role and session boundaries, booking persists across role switches
+  ---
+  duration_ms: 12.113859
+  type: 'test'
+  ...
+# Subtest: local JSON store survives restart
+ok 7 - local JSON store survives restart
+  ---
+  duration_ms: 11.593814
+  type: 'test'
+  ...
+# Subtest: reservation reduces available but not physical stock; retry is idempotent
+ok 8 - reservation reduces available but not physical stock; retry is idempotent
+  ---
+  duration_ms: 2.081714
+  type: 'test'
+  ...
+# Subtest: cancellation restores stock exactly once
+ok 9 - cancellation restores stock exactly once
+  ---
+  duration_ms: 0.356983
+  type: 'test'
+  ...
+# Subtest: overlapping requests cannot oversell local single-process stock
+ok 10 - overlapping requests cannot oversell local single-process stock
+  ---
+  duration_ms: 4.19795
+  type: 'test'
+  ...
+# Subtest: fulfillment reduces physical stock and removes reservation once
+ok 11 - fulfillment reduces physical stock and removes reservation once
+  ---
+  duration_ms: 0.350863
+  type: 'test'
+  ...
+# Subtest: expiry releases waiting reservation
+ok 12 - expiry releases waiting reservation
+  ---
+  duration_ms: 0.299736
+  type: 'test'
+  ...
+# Subtest: retailer cannot remove reserved stock and admin cannot book
+ok 13 - retailer cannot remove reserved stock and admin cannot book
+  ---
+  duration_ms: 0.248408
+  type: 'test'
+  ...
+# Subtest: FIFO guard prevents service before earlier queue entries
+ok 14 - FIFO guard prevents service before earlier queue entries
+  ---
+  duration_ms: 0.192643
+  type: 'test'
+  ...
+# Subtest: rank excludes insufficient centres
+ok 15 - rank excludes insufficient centres
+  ---
+  duration_ms: 0.751002
+  type: 'test'
+  ...
+# Subtest: research workload is deterministic and conservation holds
+ok 16 - research workload is deterministic and conservation holds
+  ---
+  duration_ms: 17.077283
+  type: 'test'
+  ...
+# Subtest: Hindi, Marathi, English voice commands parse without auto booking
+ok 17 - Hindi, Marathi, English voice commands parse without auto booking
+  ---
+  duration_ms: 0.827708
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 895.794573
