@@ -1,10 +1,8 @@
-# KrishiQueue — V1.0 academic foundation
+# KrishiQueue 2.0 — integrated academic pilot
 
-Stock-aware fertilizer collection, virtual queues, farmer-first mobile UI and reproducible algorithm comparison. **All centres, users, quantities, distances, appointments and service times are fictional. Not connected to government systems. Do not use for real fertilizer transactions or personal data.**
+Mobile-first farmer, retailer and administrator portal for stock-aware fertilizer reservation and queue optimization. **Academic software only; no official stock feed, payment, Aadhaar, subsidy or government transaction integration.** The default demo uses fictional data. Do not expose the demo publicly or collect real personal data without permission, a security review and appropriate institutional safeguards.
 
-## Quick start (Windows / VS Code)
-
-Install Node.js 22 or newer. Open this project folder in VS Code. In PowerShell:
+## Run locally (Node 22+, Windows PowerShell)
 
 ```powershell
 npm install
@@ -12,9 +10,17 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open **http://localhost:3000**. Select Farmer, Retailer or Administrator. No password is required for these deliberately public demo roles. Use the sign-out button to switch roles; data remains in the local database. The server binds to localhost by default.
+Open http://localhost:3000. Choose the farmer, retailer or admin demo account. Try voice search in English, Hindi or Marathi (compatible browser and permissions required). Search Urea, choose a centre, reserve a quantity, read the token or display its QR, then switch to retailer and verify the token, process the queue and complete collection. Admin can monitor inventory and compare four allocation algorithms using a seeded synthetic workload. Demo accounts use fictional queues and sample slots. Local state persists under `server/data/v2-demo.json`.
 
-By default, the server persists data in `server/data/demo.json` (single process, local use). No cloud account or database server is required. To use actual MongoDB, create a MongoDB Atlas database or local MongoDB instance and put your connection URI in `MONGODB_URI` in `.env`. Never commit the URI. Mongo mode uses version-checked compare-and-swap on one research state document; it is **not a scalable production data model**. Split inventory, bookings and audit logs into separate collections with transactions before production use. The Mongo adapter needs integration testing against your actual database.
+## Password-based account mode
+
+Use **test-only** account data. Set `DEMO_MODE=false`, set `ADMIN_MOBILE` and `ADMIN_PASSWORD` (at least 10 characters) in the untracked `.env` and restart. Demo and account-mode storage are isolated. Sign in as admin, open Management, add centres with reference distance and optional coordinates, then create a retailer account assigned to a centre. Sign in as retailer, update physical stock. Sign out and register a farmer; choose a product and an upcoming date/window (IST, next seven days), then confirm. A single active reservation per product per farmer is allowed; capacity per slot is estimated from service duration. Assisted booking requires a registered farmer. Admin can disable non-admin accounts, open/close centres and resolve complaints. Farmer can update profile and submit complaints. Account registration does not verify ownership of the phone number; there is no OTP, password reset or external identity integration.
+
+## MongoDB (optional)
+
+Set `MONGODB_URI` to an Atlas or local replica-set connection string in `.env`. The V2 adapter stores centres (including inventory), bookings, audit events, users, sessions and complaints in separate namespaced collections, with a transactional revision lock. It requires MongoDB transaction support. This educational adapter loads the collections into memory and serializes operations; it is not appropriate for a high-scale production deployment. Local JSON mode is single-process only. Existing V1 demo state is not migrated automatically. No live MongoDB verification was possible in this environment.
+
+## Test and production-style local build
 
 ```powershell
 npm test
@@ -22,45 +28,16 @@ npm run build
 npm start
 ```
 
-If port 3000 is in use, edit PORT in `.env`. If you receive an npm network error, check connectivity and retry on your own machine. Node 22 is used for the built-in test runner and env-file support.
+The source includes 17 Node tests for domain and API behavior. Full dependency installation and browser integration were not verified in the build environment because the npm registry was unreachable. The PWA service worker is registered only in the production frontend build; run `npm run build` and `npm start` to try app-shell caching. The service worker does not cache authenticated API responses. Offline while a session is open, requests can be stored locally and reviewed/retried with the same request ID; they are not confirmed until server acknowledgement. After offline reload, sign-in and fresh stock require reconnection. No background sync or guaranteed offline speech recognition. QR uses browser camera BarcodeDetector when supported, and manual token entry always works; camera and actual microphone tests remain pending. Location permission is optional, kept only in browser memory, and computes straight-line distances when centre coordinates exist; otherwise reference distances are displayed. Map/routing service not included. SSE event invalidation plus polling refreshes queues; SSE is single-server and sends no personal data. No SMS or paid AI dependencies.
 
-## Try the complete demonstration
+## Safety and deployment
 
-1. Select Farmer and Hindi, Marathi or English. Choose Urea and 5 bags, compare centres and select Centre B (fictional 5 km away).
-2. Review the sample collection window and confirm. A server-created token appears, with queue position and estimated wait. Reload: the saved booking persists. Cancel it to release reserved stock.
-3. Make another Centre B reservation, sign out, choose Retailer. See the same token and reserved inventory. Complete the seeded queue entries, start service on the first booking, then complete collection. Physical stock decreases only on completion.
-4. Switch to Administrator. Review centre data and audit events. Run the research comparison with 100 requests and seed 42. Compare nearest, shortest queue, highest stock and combined ranking; export CSV.
-5. Turn network offline while the page is open. A booking attempt is retained as a pending local draft, not a confirmed token. Reconnect, review and retry the same request. Do not discard an uncertain request without checking booking history.
-6. Try voice search in a browser supporting SpeechRecognition, e.g. Chrome on a compatible device. Say “मुझे यूरिया की पाँच बोरी चाहिए”, “मला युरियाच्या पाच पिशव्या पाहिजेत” or “I need five bags of urea”. Verify interpreted values and confirm manually. Voice access needs microphone permissions; support and language availability vary. Some speech engines send audio to a provider and need internet; the app itself does not record or store audio.
+By default server binds to localhost. Public binding requires account mode and HTTPS secure cookies (`HOST=0.0.0.0`, `COOKIE_SECURE=true`, `PUBLIC_HOST` equal to the externally visible host). This safeguard does not establish production readiness. Before public deployment, test Mongo transactions and concurrent traffic, add phone verification and password recovery, strengthen rate limiting and session revocation, add security monitoring, backups, privacy notices and official eligibility rules, complete accessibility and field testing. The project has not been deployed. Never put credentials in GitHub; `.env` is ignored. Account-mode data requires its own approval process.
 
-## Implementation map
+## Research
 
-- `client/src/main.jsx`: React role-specific UI, farmer request and token screens, polling, local draft, retailer inventory and queue, admin research.
-- `client/src/styles.css`: responsive green/cream design from the approved concept.
-- `client/src/i18n.js`, `voice.js`: farmer translations, speech recognition parser and device read-aloud.
-- `server/start.mjs`: Express + Vite middleware for development, static production build.
-- `server/api.mjs`: demo session cookies, route-level role checks, request routing.
-- `server/domain.mjs`: stock accounting, bookings, cancellation, expiry, token ordering, service transitions, scoring.
-- `server/store.mjs`: serialized JSON demo store or MongoDB CAS adapter.
-- `server/research.mjs`: deterministic simulation using the same request workload for all four methods.
-- `tests/`: dependency-free Node tests, including race conditions and API role checks.
+The reproducible simulator compares nearest, shortest queue, most stock and weighted ranking on identical synthetic workloads. Measures fulfilment, unallocated requests, mean wait and travel among allocated requests, and utilization. Results are simulation data only. The weighted score is a proposed baseline, not a validated novel algorithm. No claims of actual field improvements. Study the assumptions, repeat seeds, and validate with consented field observations for the IEEE-format paper.
 
-## Current release boundaries
+## Repository
 
-This is a first implementation, not the complete 31-screen plan. Demo sign-in is intentionally not real authentication. Never expose this demo on a public server with personal or production data. No farmer identity/OTP, actual government eligibility checks, QR scanning, payments, SMS, real geolocation, official stock feeds or biometric data. No actual collection appointment enforcement: sample windows and a one-hour demo reservation expiry; queue is FIFO across the sample windows. Initial queue entries and service times are seeded. Polling is every 15 seconds, not Socket.IO. Offline draft support uses localStorage while the page is open; no installable PWA, IndexedDB, full offline refresh, or background sync yet. Admin and retailer UI remain English. Voice command parsing is tested using text, not actual microphone hardware. No real-world impact or research novelty has been established. Simulator stock allocation assumes instant travel-independent reservation; average waiting and distance are computed among fulfilled requests; unallocated requests are counted separately, not actual failed trips. Simulation results are not evidence about real farmers. See ROADMAP.md for next versions.
-
-## GitHub
-
-Create a **new private** repository called `KrishiQueue` on GitHub (https://github.com/new), leave it empty, then run:
-
-```powershell
-git init
-git add .
-git commit -m "Initial KrishiQueue V1 foundation"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/KrishiQueue.git
-git push -u origin main
-git checkout -b feature/real-authentication
-```
-
-Replace `YOUR_USERNAME` with your GitHub username. `.env` and local database data are ignored. Do not add this code to unrelated existing projects. For subsequent features work on branches, test and review before merging.
+Development branch: `feature/complete-platform`. Review changes before merging into `main`. Existing V1 branch remains available. See `VERIFICATION.md` and `ROADMAP.md`.
