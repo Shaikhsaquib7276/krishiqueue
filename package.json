@@ -1,6 +1,6 @@
 {
   "name": "krishiqueue",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,9 @@
     "build": "vite build",
     "start": "node --env-file-if-exists=.env server/start.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:api": "node --test tests/api.test.mjs"
+    "test:api": "node --test tests/api.test.mjs",
+    "research": "node scripts/research-v4.mjs",
+    "check": "npm test && npm run build"
   },
   "engines": {
     "node": ">=22"

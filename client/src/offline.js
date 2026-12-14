@@ -1,0 +1,10 @@
+// Public-facing centre catalogue only. No user, token, booking, mobile, or session data.
+export const CATALOGUE_KEY='kq-public-catalogue-v4';
+const products=['urea','dap','npk'];
+export function publicSnapshot(data,demo){return {schema:4,mode:demo===true?'demo':'pilot',checkedAt:data.at||new Date().toISOString(),centres:(data.centres||[]).map(c=>({id:String(c.id),name:String(c.name),open:c.open!==false,available:Object.fromEntries(products.map(k=>[k,Math.max(0,Number(c.available?.[k])||0)])),updatedAt:c.updatedAt||null}))};}
+export function readSnapshot(storage){try{const s=JSON.parse(storage.getItem(CATALOGUE_KEY));if(s?.schema!==4||!Array.isArray(s.centres)||!Number.isFinite(Date.parse(s.checkedAt)))return null;return s;}catch{return null;}}
+export function saveSnapshot(storage,data,demo){try{storage.setItem(CATALOGUE_KEY,JSON.stringify(publicSnapshot(data,demo)));return true;}catch{return false;}}
+export function saveLocal(storage,key,value){try{if(value===null)storage.removeItem(key);else storage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
+export function navigationIntent(text){const s=String(text).toLowerCase();if(/\b(help|instructions|guide)\b|मदद|सहायता|माहिती सांगा|मदत|सूचना/.test(s))return 'help';if(/\b(read aloud|read token|speak)\b|पढ़कर सुनाओ|बोलकर बताओ|वाचून दाखवा|वाचून सांगा/.test(s))return 'read';if(/\b(token|booking history|my bookings|queue|waiting time|my number)\b|टोकन|मेरा नंबर|कितना इंतज़ार|कितना इंतजार|माझा नंबर|प्रतीक्षा/.test(s))return 'token';if(/\b(home|back|search|find|nearby)\b|वापस|घर|दुकान खोज|खाद खोज|मागे|खत शोध|दुकान शोध/.test(s))return 'home';return null;}
+export function csvCell(value){let s=value==null?'':String(value);if(typeof value==='string'&&/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+export function toCsv(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]);return [keys.map(csvCell).join(','),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n')+'\r\n';}

@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: adaptive ranking excludes closed and insufficient centres
+ok 1 - adaptive ranking excludes closed and insufficient centres
+  ---
+  duration_ms: 2.305565
+  type: 'test'
+  ...
+# Subtest: service history is robust, ignores demo and invalid durations
+ok 2 - service history is robust, ignores demo and invalid durations
+  ---
+  duration_ms: 0.488147
+  type: 'test'
+  ...
+# Subtest: slots reflect reserved capacity and stock without writing a reservation
+ok 3 - slots reflect reserved capacity and stock without writing a reservation
+  ---
+  duration_ms: 1.556055
+  type: 'test'
+  ...
+# Subtest: watch is private, idempotent and never reserves stock
+ok 4 - watch is private, idempotent and never reserves stock
+  ---
+  duration_ms: 2.458163
+  type: 'test'
+  ...
+# Subtest: all six policies share reproducible scenario workload and conserve demand
+ok 5 - all six policies share reproducible scenario workload and conserve demand
+  ---
+  duration_ms: 44.024587
+  type: 'test'
+  ...
+# Subtest: experiment rejects invalid input and handles 5000 requests
+ok 6 - experiment rejects invalid input and handles 5000 requests
+  ---
+  duration_ms: 200.917124
+  type: 'test'
+  ...
+# Subtest: arrival idempotency, centre permissions and physical stock conservation
+ok 7 - arrival idempotency, centre permissions and physical stock conservation
+  ---
+  duration_ms: 7.232157
+  type: 'test'
+  ...
+# Subtest: receipt only after collection and only authorized roles
+ok 8 - receipt only after collection and only authorized roles
+  ---
+  duration_ms: 0.294169
+  type: 'test'
+  ...
+# Subtest: IST reports distinguish booking cohort and completion, isolate retailer, and aggregate stock
+ok 9 - IST reports distinguish booking cohort and completion, isolate retailer, and aggregate stock
+  ---
+  duration_ms: 11.236721
+  type: 'test'
+  ...
+# Subtest: date validation rejects impossible dates and excessive ranges
+ok 10 - date validation rejects impossible dates and excessive ranges
+  ---
+  duration_ms: 0.813862
+  type: 'test'
+  ...
+# Subtest: offline catalogue stores only sanitized centre stock, no identity or token
+ok 11 - offline catalogue stores only sanitized centre stock, no identity or token
+  ---
+  duration_ms: 1.395747
+  type: 'test'
+  ...
+# Subtest: multilingual navigation never authorizes a mutation
+ok 12 - multilingual navigation never authorizes a mutation
+  ---
+  duration_ms: 1.183348
+  type: 'test'
+  ...
+# Subtest: CSV escapes spreadsheet formula inputs and quotes
+ok 13 - CSV escapes spreadsheet formula inputs and quotes
+  ---
+  duration_ms: 0.529281
+  type: 'test'
+  ...
+# Subtest: unknown V4 endpoints are rejected
+ok 14 - unknown V4 endpoints are rejected
+  ---
+  duration_ms: 0.54296
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 372.877369
