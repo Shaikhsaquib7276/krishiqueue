@@ -1,4 +1,4 @@
-# KrishiQueue 2.0 — integrated academic pilot
+# KrishiQueue 3.0 — research-enhanced academic pilot
 
 Mobile-first farmer, retailer and administrator portal for stock-aware fertilizer reservation and queue optimization. **Academic software only; no official stock feed, payment, Aadhaar, subsidy or government transaction integration.** The default demo uses fictional data. Do not expose the demo publicly or collect real personal data without permission, a security review and appropriate institutional safeguards.
 
@@ -40,4 +40,8 @@ The reproducible simulator compares nearest, shortest queue, most stock and weig
 
 ## Repository
 
-Development branch: `feature/complete-platform`. Review changes before merging into `main`. Existing V1 branch remains available. See `VERIFICATION.md` and `ROADMAP.md`.
+Development branch: `feature/research-v3`. V2 remains on `feature/complete-platform`. Review changes before merging into `main`. Existing V1 branch remains available. See `VERIFICATION.md` and `ROADMAP.md`.
+
+## V3 additions
+
+Farmer: stock availability watch (online check, not a booking), collection-window availability, cost-based recommendation. Admin: aggregate stock-watch demand and six-policy, four-scenario multi-seed experiments with CSV export and equity metric. ETA uses recent completed service history with configured fallback. See [RESEARCH-V3.md](RESEARCH-V3.md) and [V3-TEST-RESULTS.txt](V3-TEST-RESULTS.txt). Six new module tests passed locally; integrated regression/browser/Mongo verification is pending. No new npm dependencies.
