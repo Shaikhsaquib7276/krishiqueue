@@ -5,3 +5,7 @@
 - GitHub source transfer: compare tree paths and byte lengths before updating the branch.
 - npm registry inaccessible: dependencies not installed; Vite production build, Express HTTP integration, QR rendering/camera, speech microphone, browser PWA, SSE connection, and live MongoDB transactions not tested here.
 - No deployment, live government system, SMS or production readiness claim. Use fictional data and test locally.
+
+## V3 verification
+
+Six new dependency-free module tests ran successfully; see V3-TEST-RESULTS.txt. V2's 17 historical tests were not rerun for V3. Full React build, integrated API regression, actual Mongo transaction, device and hosting verification are pending. No external dependencies were added.

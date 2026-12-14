@@ -7,3 +7,7 @@ Required verification: install npm dependencies, run browser and mobile workflow
 Remaining extensions: SMS/OTP provider, official fertilizer eligibility and inventory integration (requires authorization), real map route distances, multilingual retailer/admin translations, full offline account-safe browsing/background sync, password recovery, scheduled stock audit and backup, granular reports/analytics, separate high-scale data access, full 31 distinct screens if required, field usability study and literature review.
 
 No real-world performance or novelty claim until validated.
+
+## V3 research-enhanced pilot
+
+Added shared adaptive ranking, historical service ETA, advisory slot availability, farmer stock watch, aggregate demand and scenario-based multi-seed research lab. Six new module tests passed. Next: install/build verification, integrated regression tests, real device trials, Mongo/load/security review, verified OTP/SMS integration only with authorized providers, field study and research gap validation.
