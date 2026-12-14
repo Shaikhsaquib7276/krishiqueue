@@ -1,0 +1,86 @@
+
+> krishiqueue@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: API role and session boundaries, booking persists across role switches
+ok 1 - API role and session boundaries, booking persists across role switches
+  ---
+  duration_ms: 17.675905
+  type: 'test'
+  ...
+# Subtest: local JSON store survives restart
+ok 2 - local JSON store survives restart
+  ---
+  duration_ms: 9.919391
+  type: 'test'
+  ...
+# Subtest: reservation reduces available but not physical stock; retry is idempotent
+ok 3 - reservation reduces available but not physical stock; retry is idempotent
+  ---
+  duration_ms: 2.559724
+  type: 'test'
+  ...
+# Subtest: cancellation restores stock exactly once
+ok 4 - cancellation restores stock exactly once
+  ---
+  duration_ms: 0.349227
+  type: 'test'
+  ...
+# Subtest: overlapping requests cannot oversell local single-process stock
+ok 5 - overlapping requests cannot oversell local single-process stock
+  ---
+  duration_ms: 2.549899
+  type: 'test'
+  ...
+# Subtest: fulfillment reduces physical stock and removes reservation once
+ok 6 - fulfillment reduces physical stock and removes reservation once
+  ---
+  duration_ms: 0.427886
+  type: 'test'
+  ...
+# Subtest: expiry releases waiting reservation
+ok 7 - expiry releases waiting reservation
+  ---
+  duration_ms: 0.376708
+  type: 'test'
+  ...
+# Subtest: retailer cannot remove reserved stock and admin cannot book
+ok 8 - retailer cannot remove reserved stock and admin cannot book
+  ---
+  duration_ms: 0.23844
+  type: 'test'
+  ...
+# Subtest: FIFO guard prevents service before earlier queue entries
+ok 9 - FIFO guard prevents service before earlier queue entries
+  ---
+  duration_ms: 0.251349
+  type: 'test'
+  ...
+# Subtest: rank excludes insufficient centres
+ok 10 - rank excludes insufficient centres
+  ---
+  duration_ms: 0.976473
+  type: 'test'
+  ...
+# Subtest: research workload is deterministic and conservation holds
+ok 11 - research workload is deterministic and conservation holds
+  ---
+  duration_ms: 14.763792
+  type: 'test'
+  ...
+# Subtest: Hindi, Marathi, English voice commands parse without auto booking
+ok 12 - Hindi, Marathi, English voice commands parse without auto booking
+  ---
+  duration_ms: 1.589259
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 126.531038
